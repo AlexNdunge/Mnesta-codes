@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juakazi Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <a class="brand" href="/"><span>J</span> Juakazi</a>
+      <p class="eyebrow">ADMINISTRATION</p><h1>Welcome back.</h1><p class="muted">Enter your administrator PIN to continue.</p>
+      <label for="pin">Administrator PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Enter your PIN" required>
+      <button class="primary" type="submit">Sign in <span>→</span></button><p id="loginMessage" class="message" role="alert"></p>
+      <a class="back-link" href="/">← Back to website</a>
+    </form>
+  </section>
+
+  <div id="dashboardView" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span>J</span> Juakazi</a><p class="side-label">WORKSPACE</p>
+      <button class="side-link active" data-page="overview">▦ <span>Overview</span></button>
+      <button class="side-link" data-page="users">♙ <span>Users</span></button>
+      <p class="side-label report-label">REPORTS</p>
+      <button class="side-link" data-page="week">◷ <span>Weekly records</span></button>
+      <button class="side-link" data-page="month">▤ <span>Monthly records</span></button>
+      <button class="side-link" data-page="year">▥ <span>Yearly records</span></button>
+      <a class="side-link" href="/">↗ <span>View website</span></a>
+      <div class="side-bottom"><div class="admin-chip"><div class="avatar">A</div><div><strong>Administrator</strong><small>Site manager</small></div></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">JUAKAZI / <span id="pageCrumb">OVERVIEW</span></p><h1 id="pageTitle">Dashboard</h1></div><div class="top-right"><span class="live-dot"></span><span id="dbStatus">Checking database</span><div class="avatar">A</div></div></header>
+      <section id="overviewPage" class="page-view">
+        <section class="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Good to see you.</h2><p class="muted">A live overview of your Juakazi platform and registered users.</p></div><div class="welcome-mark">J</div></section>
+        <section class="section-head"><div><h3>Platform overview</h3><p class="muted">Live information retrieved from Supabase.</p></div><button class="refresh" data-refresh>↻ Refresh</button></section>
+        <section id="overviewStats" class="stats-grid"><article class="stat-card"><p>Registered users</p><strong>Loading…</strong></article></section>
+        <section class="chart-panel"><div class="panel-head"><div><h3>User registrations</h3><p class="muted">New accounts created over the last 30 days.</p></div><button class="text-button" data-go="month">View monthly report →</button></div><div id="overviewChart" class="chart-area"><p class="muted">Loading chart…</p></div></section>
+        <section class="chart-panel"><div class="panel-head"><div><h3>Recent registrations</h3><p class="muted">The latest user profiles created in your public.users table.</p></div><button class="text-button" data-go="users">View all users →</button></div><div id="overviewRecent" class="table-wrap"></div></section>
+        <section class="chart-panel"><div class="panel-head"><div><h3>Database table counts</h3><p class="muted">Optional additional counts configured in your backend.</p></div></div><section id="tableStats" class="stats-grid compact-grid"></section></section>
+      </section>
+      <section id="usersPage" class="page-view hidden">
+        <section class="welcome small-welcome"><div><p class="eyebrow">USER MANAGEMENT</p><h2>Your Juakazi community.</h2><p class="muted">Search and review user profile details stored in Supabase.</p></div><div class="welcome-mark">♙</div></section>
+        <section id="usersStats" class="stats-grid"></section>
+        <section class="chart-panel"><div class="panel-head"><div><h3>Latest registered users</h3><p class="muted">Profile records from public.users. Passwords are never displayed.</p></div><div class="user-tools"><input id="userSearch" type="search" placeholder="Search username, email, phone, role…" aria-label="Search users"><button class="refresh" data-refresh>↻ Refresh</button></div></div><p id="usersResultNote" class="muted table-note">Loading user profiles…</p><div id="usersTable" class="table-wrap"></div></section>
+      </section>
+      <section id="reportPage" class="page-view hidden">
+        <section class="welcome small-welcome"><div><p class="eyebrow" id="reportEyebrow">REGISTRATION REPORT</p><h2 id="reportHeading">Weekly registrations.</h2><p class="muted" id="reportDescription">Track new accounts over time.</p></div><div class="welcome-mark">▥</div></section>
+        <section id="reportStats" class="stats-grid"></section>
+        <section class="chart-panel"><div class="panel-head"><div><h3 id="reportChartTitle">New user registrations</h3><p class="muted">Number of user profiles created in each period.</p></div><button class="refresh" data-refresh>↻ Refresh</button></div><div id="reportChart" class="chart-area large-chart"><p class="muted">Loading chart…</p></div></section>
+        <section class="chart-panel"><div class="panel-head"><div><h3>Latest registered users</h3><p class="muted">Recent profile records from public.users.</p></div></div><div id="reportRecent" class="table-wrap"></div></section>
+      </section>
+      <p id="statsMessage" class="message"></p>
+      <section class="note"><div class="note-icon">✓</div><div><strong>You're securely signed in</strong><p>Your admin session is protected by an HTTP-only cookie. Your PIN is never sent back to the browser or stored here.</p></div></section>
+      <footer>© 2026 Juakazi · Administration</footer>
+    </main>
+  </div>
+  <script src="site-api.js"></script><script src="admin.js"></script>
+</body></html>
