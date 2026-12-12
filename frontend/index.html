@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juakazi — Find Trusted Local Services</title>
+    <meta name="description" content="Juakazi connects you with trusted local service providers in Kenya." />
+    <link rel="icon" href="images/download.jpg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+
+        <nav class="navbar" aria-label="Main">
+          <a href="#home" class="brand">
+            <span class="brand-mark">J</span>
+            <span>Juakazi</span>
+          </a>
+
+          <div class="nav-pill" id="navMenu">
+            <div class="nav-item dropdown">
+              <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
+                Services
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div class="dropdown-menu">
+                <a href="#top-providers" data-filter="clean">Cleaning</a>
+                <a href="#top-providers" data-filter="plumb">Plumbing</a>
+                <a href="#top-providers" data-filter="electric">Electrical</a>
+                <a href="#top-providers" data-filter="mov">Moving</a>
+                <a href="#top-providers" data-filter="repair">Repairs</a>
+              </div>
+            </div>
+
+            <div class="nav-item dropdown">
+              <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">
+                Explore
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div class="dropdown-menu">
+                <a href="#how-it-works">How it works</a>
+                <a href="#top-providers">Top providers</a>
+                <a href="#about">Why Juakazi</a>
+              </div>
+            </div>
+
+            <a class="nav-link" href="#how-it-works">How it works</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#providers">Become a Juakazi</a>
+            <a class="nav-link nav-app" href="#download">
+              <span class="nav-app-icon" aria-hidden="true">↓</span>
+              Get the app
+            </a>
+
+            <!-- Shown inside the mobile menu only -->
+            <div class="nav-auth-mobile" data-auth="guest">
+              <button type="button" class="nav-link" data-open-auth="login">Log in</button>
+              <button type="button" class="signup-btn" data-open-auth="signup">Sign up</button>
+            </div>
+            <div class="nav-auth-mobile" data-auth="user" hidden>
+              <span class="nav-link">
+                Hi,
+                <strong data-user-name>there</strong>
+              </span>
+              <button type="button" class="signup-btn" data-action="logout">Log out</button>
+            </div>
+          </div>
+
+          <div class="nav-actions" data-auth="guest">
+            <button type="button" class="login-btn" data-open-auth="login">Log in</button>
+            <button type="button" class="signup-btn" data-open-auth="signup">Sign up</button>
+          </div>
+          <div class="nav-actions" data-auth="user" hidden>
+            <span class="user-chip">
+              <span class="user-initial" data-user-initial>J</span>
+              Hi,
+              <strong data-user-name>there</strong>
+            </span>
+            <button type="button" class="signup-btn" data-action="logout">Log out</button>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobileToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            ☰
+          </button>
+        </nav>
+
+        <div class="hero-content">
+          <div class="hero-word" aria-hidden="true">JUAKAZI</div>
+
+          <div class="hero-bottom">
+            <div class="stats">
+              <div class="stat">
+                <strong>20K+</strong>
+                <span>Happy Customers</span>
+              </div>
+              <div class="stat">
+                <strong>2K+</strong>
+                <span>Trusted Providers</span>
+              </div>
+              <div class="stat">
+                <strong>5K+</strong>
+                <span>Jobs Completed</span>
+              </div>
+            </div>
+
+            <div class="hero-cta">
+              <div class="cta-row">
+                <a href="#top-providers" class="primary-btn">
+                  Find a Service
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#providers" class="round-btn" aria-label="Become a provider">↗</a>
+              </div>
+              <p>Find reliable local professionals for everyday jobs — from your home to your business.</p>
+            </div>
+
+            <div class="service-card" id="serviceCard">
+              <div class="service-image" id="serviceImage"></div>
+              <div class="service-card-content">
+                <span class="mini-label">POPULAR</span>
+                <h3 id="serviceTitle">Home Cleaning</h3>
+                <p id="serviceLocation">Available across Kenya</p>
+                <div class="progress"><span id="progressBar"></span></div>
+                <div class="card-footer">
+                  <span id="slideNumber">01/05</span>
+                  <button type="button" id="nextService" aria-label="Next service">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro" id="about">
+        <div class="section-number">01</div>
+        <div>
+          <p class="eyebrow">LOCAL SERVICES, SIMPLIFIED</p>
+          <h2>
+            Whatever needs doing,
+            <br />
+            <em>Juakazi</em>
+            helps you get it done.
+          </h2>
+        </div>
+        <a href="#services" class="section-arrow" aria-label="Explore services">→</a>
+      </section>
+
+      <section class="services-section" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE SERVICES</p>
+            <h2>
+              Find the right person
+              <br />
+              for the job.
+            </h2>
+          </div>
+          <p class="section-copy">Book trusted professionals near you for home, business and personal services.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-tile">
+            <span>01</span>
+            <div class="tile-icon" aria-hidden="true">✦</div>
+            <h3>Cleaning</h3>
+            <p>Home, office &amp; deep cleaning</p>
+            <a href="#top-providers" data-filter="clean">Explore →</a>
+          </article>
+          <article class="service-tile">
+            <span>02</span>
+            <div class="tile-icon" aria-hidden="true">⌁</div>
+            <h3>Repairs</h3>
+            <p>Fixes, maintenance &amp; installation</p>
+            <a href="#top-providers" data-filter="repair">Explore →</a>
+          </article>
+          <article class="service-tile">
+            <span>03</span>
+            <div class="tile-icon" aria-hidden="true">⌂</div>
+            <h3>Home Services</h3>
+            <p>Plumbing, electrical &amp; more</p>
+            <a href="#top-providers" data-filter="plumb">Explore →</a>
+          </article>
+          <article class="service-tile">
+            <span>04</span>
+            <div class="tile-icon" aria-hidden="true">◆</div>
+            <h3>Moving</h3>
+            <p>Moving, delivery &amp; errands</p>
+            <a href="#top-providers" data-filter="mov">Explore →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live data: providers come from the backend (GET /api/providers) -->
+      <section class="top-providers" id="top-providers">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TOP PROVIDERS</p>
+            <h2>
+              Meet trusted
+              <br />
+              Juakazi pros.
+            </h2>
+          </div>
+          <p class="section-copy">
+            Real professionals who have joined Juakazi. Pick a service to filter, then contact them directly.
+          </p>
+        </div>
+
+        <div class="filter-chips" id="providerFilters" role="group" aria-label="Filter providers by service">
+          <button type="button" class="chip active" data-filter="" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="clean" aria-pressed="false">Cleaning</button>
+          <button type="button" class="chip" data-filter="plumb" aria-pressed="false">Plumbing</button>
+          <button type="button" class="chip" data-filter="electric" aria-pressed="false">Electrical</button>
+          <button type="button" class="chip" data-filter="mov" aria-pressed="false">Moving</button>
+          <button type="button" class="chip" data-filter="repair" aria-pressed="false">Repairs</button>
+        </div>
+
+        <p class="providers-status" id="providersStatus" role="status">Loading providers…</p>
+        <div class="provider-grid" id="providerGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2>
+              Simple from start
+              <br />
+              to finish.
+            </h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span>01</span>
+            <h3>Choose a service</h3>
+            <p>Tell us what you need and where you need it.</p>
+          </div>
+          <div class="step">
+            <span>02</span>
+            <h3>Pick a professional</h3>
+            <p>Compare trusted Juakazi providers and their profiles.</p>
+          </div>
+          <div class="step">
+            <span>03</span>
+            <h3>Book &amp; get it done</h3>
+            <p>Schedule the job, communicate and pay securely.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="provider-section" id="providers">
+        <div>
+          <p class="eyebrow">FOR PROFESSIONALS</p>
+          <h2>
+            Turn your skills
+            <br />
+            into opportunity.
+          </h2>
+          <p>Join Juakazi and connect with customers looking for reliable professionals in your area.</p>
+          <button type="button" class="dark-btn" data-open-auth="provider">
+            Become a Juakazi
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="provider-art" aria-hidden="true">
+          <div class="art-circle">J</div>
+          <span>
+            SKILLS
+            <br />
+            MEET
+            <br />
+            OPPORTUNITY
+          </span>
+        </div>
+      </section>
+
+      <!-- App download. Links come from APP_ANDROID_URL / APP_IOS_URL in .env (GET /api/config) -->
+      <section class="app-section" id="download">
+        <div class="app-copy">
+          <p class="eyebrow">GET THE APP</p>
+          <h2>
+            Juakazi,
+            <br />
+            <em>in your pocket.</em>
+          </h2>
+          <p>Find trusted pros, book jobs and keep in touch with your provider, wherever you are.</p>
+          <div class="store-buttons">
+            <a class="store-btn primary" href="#download" data-app-link="android">
+              <svg
+                class="store-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span class="store-text">
+                <small data-app-label>Download for</small>
+                <strong>Android</strong>
+              </span>
+            </a>
+            <a class="store-btn" href="#download" data-app-link="ios">
+              <svg
+                class="store-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span class="store-text">
+                <small data-app-label>Download for</small>
+                <strong>iPhone</strong>
+              </span>
+            </a>
+          </div>
+          <p class="app-note">Free to download.</p>
+        </div>
+
+        <div class="app-art" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-top">
+                <span class="brand-mark">J</span>
+                <span>Juakazi</span>
+              </div>
+              <p class="phone-title">What do you need done today?</p>
+              <div class="phone-search">Search services…</div>
+              <div class="phone-chips">
+                <span class="on">Cleaning</span>
+                <span>Plumbing</span>
+                <span>Moving</span>
+              </div>
+              <div class="phone-card">
+                <span class="phone-avatar">W</span>
+                <span>
+                  <b>Wanjiru K.</b>
+                  <small>Plumbing · ★ 4.8</small>
+                </span>
+              </div>
+              <div class="phone-card">
+                <span class="phone-avatar">O</span>
+                <span>
+                  <b>Otieno S.</b>
+                  <small>Electrical · ★ 4.3</small>
+                </span>
+              </div>
+              <div class="phone-card">
+                <span class="phone-avatar">A</span>
+                <span>
+                  <b>Amina O.</b>
+                  <small>Cleaning · New</small>
+                </span>
+              </div>
+              <div class="phone-button">Book a pro</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-mark">J</span>
+          <span>Juakazi</span>
+        </a>
+        <p>Local work. Trusted people. Better communities.</p>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#top-providers">Providers</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#providers">Join us</a>
+          <a href="#download">Get the app</a>
+        </div>
+        <small>
+          ©
+          <span data-year>2026</span>
+          Juakazi. All rights reserved.
+        </small>
+      </footer>
+    </main>
+
+    <!-- Log in / Sign up (POST /api/auth/login and /api/auth/signup) -->
+    <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+        <div class="modal-logo">J</div>
+        <p class="eyebrow" id="modalEyebrow">WELCOME BACK</p>
+        <h2 id="modalTitle">Log in to Juakazi</h2>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <label>
+            Email or phone
+            <input name="identifier" type="text" required autocomplete="username" placeholder="you@example.com" />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <p class="form-message" role="alert" hidden></p>
+          <button type="submit" class="primary-btn full">
+            Continue
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+
+        <form id="signupForm" class="auth-form" novalidate hidden>
+          <fieldset class="role-switch">
+            <legend>I want to</legend>
+            <label class="role-option">
+              <input type="radio" name="role" value="client" checked />
+              <span>Hire a professional</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="provider" />
+              <span>Offer my services</span>
+            </label>
+          </fieldset>
+          <label>
+            Full name
+            <input
+              name="username"
+              type="text"
+              required
+              maxlength="50"
+              autocomplete="name"
+              placeholder="e.g. Wanjiru Kamau"
+            />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </label>
+          <label>
+            <span>
+              Phone
+              <em class="optional" data-phone-optional>(optional)</em>
+            </span>
+            <input name="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="0712345678" />
+          </label>
+          <div class="provider-fields" hidden>
+            <label>
+              Service you offer
+              <input name="service" type="text" maxlength="100" list="serviceOptions" placeholder="e.g. Plumbing" />
+            </label>
+            <datalist id="serviceOptions">
+              <option value="Cleaning"></option>
+              <option value="Plumbing"></option>
+              <option value="Electrical"></option>
+              <option value="Moving &amp; Delivery"></option>
+              <option value="Home Repairs"></option>
+            </datalist>
+            <label>
+              Location
+              <input name="location" type="text" maxlength="120" placeholder="e.g. Westlands, Nairobi" />
+            </label>
+          </div>
+          <label>
+            Password
+            <input name="password" type="password" required autocomplete="new-password" placeholder="••••••••" />
+            <span class="hint">At least 8 characters, with a letter and a number.</span>
+          </label>
+          <p class="form-message" role="alert" hidden></p>
+          <button type="submit" class="primary-btn full">
+            Create account
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+
+        <p class="switch-auth" id="switchAuth">
+          Don't have an account?
+          <button type="button" data-switch="signup">Sign up</button>
+        </p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
